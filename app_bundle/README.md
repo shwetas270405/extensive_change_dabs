@@ -53,22 +53,22 @@ app_bundle/
 │   └── prod.target.yml                             # Production target — stable names + identity note (see file)
 ├── resources/
 │   ├── lakebase/                                 # The data plane (one resource per file,
-│   │   ├── README.md                             #   named <key>.<postgres_type>.yml)
+│   │   ├── LAKEBASE_RESOURCES.md          #   named <key>.<postgres_type>.yml)
 │   │   ├── lakebase_project.postgres_project.yml   # The project — top-level container (+ optional UC blocks)
 │   │   ├── production_branch.postgres_branch.yml   # Protected `production` branch
 │   │   ├── primary_endpoint.postgres_endpoint.yml   # `primary` read-write endpoint (autoscaling)
 │   │   ├── app_role.postgres_role.yml            # Dedicated app role
 │   │   └── app_database.postgres_database.yml    # App database owned by that role
 │   └── app/
-│       ├── README.md                            # One line per file
+│       ├── APP_RESOURCES.md                     # One line per file
 │       └── webapp.app.yml                        # Databricks App wired to the Lakebase database
 ├── src/app/                                      # DROP-IN APP FOLDER — minimal placeholder app; replace with yours
-│   ├── README.md                                 # What to drop in, connection pattern, deploy order
+│   ├── APP_SOURCE_GUIDE.md                       # What to drop in, connection pattern, deploy order
 │   ├── app.py                                    # Minimal placeholder app (connects to Lakebase)
 │   ├── app.yaml                                  # Start command + LAKEBASE_ENDPOINT env template
 │   └── requirements.txt                          # Placeholder app dependencies
 └── src/migration/                                 # Runbook for moving DATA between Lakebase databases
-    ├── README.md                                  # How to use the notebook, method survey, pg_dump runbook
+    ├── MIGRATION_RUNBOOK.md                       # How to use the notebook, method survey, pg_dump runbook
     ├── migrate_lakebase.ipynb                     # Widget-driven data-only copy notebook (mint, copy, verify)
     └── dest_schema.sql                            # Example destination-schema bootstrap
 ```
@@ -112,7 +112,7 @@ databricks bundle generate app --existing-app-name <existing-app-name> \
 **Deploy the app before developing locally.** The app's service principal must
 create and own its Postgres schema; if you run locally first, the schema ends
 up owned by your user and the app hits `permission denied` after deploy. See
-`src/app/README.md` for the full pattern.
+`src/app/APP_SOURCE_GUIDE.md` for the full pattern.
 
 ### Deploying
 

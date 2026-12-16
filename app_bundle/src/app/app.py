@@ -2,7 +2,7 @@
 app.py - minimal placeholder app.
 
 Proves read connectivity to the attached Lakebase (PostgreSQL) database.
-Replace this file with your real app — see README.md in this folder for
+Replace this file with your real app — see APP_SOURCE_GUIDE.md in this folder for
 the full connection pattern (token refresh, schema ownership, deploy order).
 
 Connection model:
