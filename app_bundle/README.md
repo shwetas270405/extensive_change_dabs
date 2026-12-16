@@ -29,7 +29,7 @@ Everything ships with obviously-fake `my-...` defaults so the template validates
 | `variables.yml` → `project_id` | Base Lakebase project ID — dev/prod auto-suffix `-dev`/`-prod` via `${bundle.target}` | `my-lakebase-project` |
 | `variables.yml` → `app_name` | Base app name (dev gets `-<user>`, prod gets `-prod`) | `my-app` |
 | `variables.yml` → `prod_root_user` | User whose home folder holds the single stable prod copy | auto: the deploying identity — override for a fixed owner |
-| `permissions.yml` → `group_name` | Team group granted read-only (CAN_VIEW) access to deployed resources | `my_team_group` |
+| `variables.yml` → `permissions_group` | Team group granted read-only (CAN_VIEW) access to deployed resources | `my_team_group` |
 | `resources/lakebase/my_lakebase/` | The Lakebase instance folder — rename to your instance (e.g. `ros_calc`) | `my_lakebase` |
 | `src/app/` | Your app's source code, `app.yaml` start command, dependency file | placeholder |
 

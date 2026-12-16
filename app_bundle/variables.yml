@@ -36,3 +36,6 @@ variables:
   users_group:
     description: 'Databricks group display name backing the users Postgres role (case-sensitive); the default is the built-in group of all workspace users'
     default: 'users'
+  permissions_group:
+    description: 'Databricks group display name granted CAN_VIEW on all deployed resources (case-sensitive)'
+    default: 'my_team_group'

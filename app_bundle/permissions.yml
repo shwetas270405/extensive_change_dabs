@@ -6,5 +6,5 @@
 permissions:
   - user_name: ${workspace.current_user.userName}
     level: CAN_MANAGE
-  - group_name: my_team_group   # Replace with your team's Databricks group
+  - group_name: ${var.permissions_group}   # Must exist — pass the real group at deploy time with --var
     level: CAN_VIEW
