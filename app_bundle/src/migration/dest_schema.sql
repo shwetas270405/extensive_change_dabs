@@ -1,4 +1,4 @@
--- Destination schema for the gws-wholesale-poc cross-workspace migration test.
+-- Example destination schema for a cross-workspace migration test.
 -- Mirrors the source public schema exactly (enums, columns, defaults, constraints,
 -- indexes, sequences). Run on an EMPTY database as the project owner. Tables stay
 -- empty — the migration notebook copies data and syncs sequences. alembic_version

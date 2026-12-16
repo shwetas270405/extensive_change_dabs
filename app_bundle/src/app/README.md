@@ -5,6 +5,10 @@ This directory is where your app's source code lives. The app resource
 directory — all files and subfolders, however complex — is packaged and
 deployed** with the bundle. Drop your app's code in here and you are done.
 
+A minimal placeholder app ships here — `app.py`, `app.yaml`,
+`requirements.txt`. It connects to the attached Lakebase database and shows
+the Postgres version string; replace those three files with your app.
+
 ## What your app folder must contain
 
 1. **`app.yaml`** — defines the start `command:`

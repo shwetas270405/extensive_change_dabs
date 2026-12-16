@@ -9,7 +9,7 @@ verifies every table by checksum before committing.
 ## How to use
 
 1. Create the destination schema once (deploy the app / bundle, or run your schema
-   SQL — e.g. `dest_schema.sql` for the gws test).
+   SQL — e.g. the bundled `dest_schema.sql` example).
 2. Fill the widgets at the top of the notebook (endpoints and password mode — `mint`
    / `sp:` so nothing is pasted), then **Run all**. First time? Set `dry_run = yes`:
    the notebook shows the plan (tables, row counts, copy order) and stops without

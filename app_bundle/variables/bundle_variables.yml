@@ -1,0 +1,38 @@
+# Template variables, following the typical Lakebase project setup:
+# https://docs.databricks.com/aws/en/oltp/projects/dabs-typical-project/
+# Override per target in ../targets/*.target.yml, in
+# .databricks/bundle/<target>/variables.json, or at deploy time with --var.
+variables:
+  project_id:
+    description: 'Lakebase project ID (lowercase, hyphen-delimited)'
+    default: 'my-lakebase-project'
+  display_name:
+    description: 'Human-readable project name shown in the UI'
+    default: 'My Lakebase App'
+  pg_version:
+    description: 'Postgres major version'
+    default: 17
+  min_cu:
+    description: 'Minimum compute units on the primary endpoint'
+    default: 0.5
+  max_cu:
+    description: 'Maximum compute units on the primary endpoint'
+    default: 1.0
+  suspend_timeout:
+    description: 'Idle time before the primary endpoint suspends'
+    default: '300s'
+  database_name:
+    description: 'Postgres-internal name for the app database'
+    default: 'app_database'
+  app_name:
+    description: 'Base Databricks App name (lowercase, hyphen-delimited)'
+    default: 'my-app'
+  prod_root_user:
+    description: 'User whose home folder holds prod bundle state — keeps a single stable prod copy regardless of who deploys. Defaults to the deploying identity (the SP home when CI/CD deploys as a service principal); override for a fixed owner'
+    default: ${workspace.current_user.userName}
+  people_group:
+    description: 'Databricks group display name backing the people Postgres role (case-sensitive)'
+    default: 'admins'
+  users_group:
+    description: 'Databricks group display name backing the users Postgres role (case-sensitive); the default is the built-in group of all workspace users'
+    default: 'users'
