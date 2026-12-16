@@ -1,7 +1,15 @@
 # resources/lakebase — the data plane
 
-Every file in this folder declares one Lakebase (serverless Postgres) resource.
-Nothing else lives here, and no file needs opening to know its job:
+One subfolder per Lakebase instance, named for the instance. This template
+ships the placeholder `my_lakebase/` — rename it (e.g. `ros_calc/`) when
+instantiating. Each instance folder holds exactly the six files below; a
+second instance (e.g. for CBR or another app) adds a sibling folder with the
+same layout, so file names never collide. `../app/` stays a single file
+because it declares exactly one resource — the app — while one Lakebase
+instance is six.
+
+In every instance folder, each file declares one resource, and no file
+needs opening to know its job:
 
 | File | What it declares |
 | --- | --- |

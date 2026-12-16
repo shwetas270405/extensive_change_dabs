@@ -1,0 +1,10 @@
+# Bundle-level permissions, applied to every deployed resource:
+# https://docs.databricks.com/aws/en/dev-tools/bundles/permissions/
+# Levels: CAN_VIEW (read-only), CAN_RUN, CAN_MANAGE. The deploying identity
+# (in prod, the service principal) OWNS resources — these entries add on top
+# of that, so standard users get read-only while the deploy SP keeps manage.
+permissions:
+  - user_name: ${workspace.current_user.userName}
+    level: CAN_MANAGE
+  - group_name: my_team_group   # Replace with your team's Databricks group
+    level: CAN_VIEW

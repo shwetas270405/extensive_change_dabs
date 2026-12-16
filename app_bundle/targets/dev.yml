@@ -1,0 +1,18 @@
+# Targets. Nothing is hardcoded per user or workspace: with no `host` set, each
+# target deploys to whatever workspace the bundle is deployed from (the
+# Deployments panel or the CLI's default profile), and bundle state lives under
+# /Users/<current user>/.bundle/${bundle.name}/${bundle.target} by default.
+
+# Development target — your personal sandbox. This target is the default.
+# Workspace paths pinned explicitly (not left as implicit user-home defaults):
+# root_path holds bundle state/artifacts. (No file_path here: dev deploys
+# source-linked — files are used in place, never copied, so a file_path would
+# only trigger a warning.) Dev stays per-developer; only prod moves to the
+# shared /Workspace/Shared path once that location is agreed.
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      # Auto-resolves to whoever deploys, so each developer gets a sandbox.
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}

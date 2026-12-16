@@ -1,6 +1,6 @@
 # Template variables, following the typical Lakebase project setup:
 # https://docs.databricks.com/aws/en/oltp/projects/dabs-typical-project/
-# Override per target in ../targets/*.target.yml, in
+# Override per target in targets/*.yml, in
 # .databricks/bundle/<target>/variables.json, or at deploy time with --var.
 variables:
   project_id:

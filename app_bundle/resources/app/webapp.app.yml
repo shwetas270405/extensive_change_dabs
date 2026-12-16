@@ -1,5 +1,5 @@
 # Databricks App connected to the Lakebase project declared in
-# ../lakebase/lakebase_project.postgres_project.yml.
+# ../lakebase/my_lakebase/lakebase_project.postgres_project.yml.
 # Docs: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/lakebase/
 resources:
   apps:
@@ -8,7 +8,7 @@ resources:
       # development mode does NOT prefix app names with the user's name, so the
       # dev name is namespaced per developer to avoid collisions in a shared
       # workspace. The prod target overrides this with a stable name
-      # (see targets/prod.target.yml → targets.prod.resources.apps.webapp.name).
+      # (see targets/prod.yml → targets.prod.resources.apps.webapp.name).
       name: ${var.app_name}-${workspace.current_user.domain_friendly_name}
       description: 'App backed by Lakebase autoscaling'
       # Path is relative to this file (resources/app/), so ../../src/app

@@ -5,6 +5,12 @@ targets:
     workspace:
       # Single fixed prod state location (a stable copy, not one per deployer).
       root_path: /Workspace/Users/${var.prod_root_user}/.bundle/${bundle.name}/${bundle.target}
+      # Deployed source files, pinned explicitly instead of an implicit default.
+      # Once the shared folder is agreed, point BOTH prod paths at
+      # /Workspace/Shared/... — read-only for standard users, written by the
+      # deployment service principal
+      # (https://docs.databricks.com/en/dev-tools/bundles/settings).
+      file_path: ${workspace.root_path}/files
     # Identity: apps run as their OWNER (the deploying identity) — a different
     # run_as is not supported for apps
     # (https://docs.databricks.com/dev-tools/bundles/run-as.html). To pin prod

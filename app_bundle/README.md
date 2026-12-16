@@ -26,9 +26,11 @@ Everything ships with obviously-fake `my-...` defaults so the template validates
 | Where | What | Default |
 | --- | --- | --- |
 | `databricks.yml` → `bundle.name` | Bundle name | `app_bundle` |
-| `variables/bundle_variables.yml` → `project_id` | Base Lakebase project ID — dev/prod auto-suffix `-dev`/`-prod` via `${bundle.target}` | `my-lakebase-project` |
-| `variables/bundle_variables.yml` → `app_name` | Base app name (dev gets `-<user>`, prod gets `-prod`) | `my-app` |
-| `variables/bundle_variables.yml` → `prod_root_user` | User whose home folder holds the single stable prod copy | auto: the deploying identity — override for a fixed owner |
+| `variables.yml` → `project_id` | Base Lakebase project ID — dev/prod auto-suffix `-dev`/`-prod` via `${bundle.target}` | `my-lakebase-project` |
+| `variables.yml` → `app_name` | Base app name (dev gets `-<user>`, prod gets `-prod`) | `my-app` |
+| `variables.yml` → `prod_root_user` | User whose home folder holds the single stable prod copy | auto: the deploying identity — override for a fixed owner |
+| `permissions.yml` → `group_name` | Team group granted read-only (CAN_VIEW) access to deployed resources | `my_team_group` |
+| `resources/lakebase/my_lakebase/` | The Lakebase instance folder — rename to your instance (e.g. `ros_calc`) | `my_lakebase` |
 | `src/app/` | Your app's source code, `app.yaml` start command, dependency file | placeholder |
 
 Variables can also be overridden per target, in `.databricks/bundle/<target>/variables.json`, or at deploy time with `--var`.
@@ -45,20 +47,21 @@ Variables can also be overridden per target, in `.databricks/bundle/<target>/var
 
 ```text
 app_bundle/
-├── databricks.yml                                # Bundle name + include globs ONLY — edit the folders below instead
-├── variables/
-│   └── bundle_variables.yml                       # All template variables and their my-... defaults
+├── databricks.yml                                # Bundle name + include globs ONLY — edit the files/folders below instead
+├── variables.yml                                  # All template variables and their my-... defaults
+├── permissions.yml                                # Bundle-level permissions (placeholder group → CAN_VIEW)
 ├── targets/
-│   ├── dev.target.yml                             # Development target — personal sandbox (the default)
-│   └── prod.target.yml                             # Production target — stable names + identity note (see file)
+│   ├── dev.yml                                    # Development target — personal sandbox (the default)
+│   └── prod.yml                                   # Production target — stable names + identity note (see file)
 ├── resources/
-│   ├── lakebase/                                 # The data plane (one resource per file,
-│   │   ├── LAKEBASE_RESOURCES.md          #   named <key>.<postgres_type>.yml)
-│   │   ├── lakebase_project.postgres_project.yml   # The project — top-level container (+ optional UC blocks)
-│   │   ├── production_branch.postgres_branch.yml   # Protected `production` branch
-│   │   ├── primary_endpoint.postgres_endpoint.yml   # `primary` read-write endpoint (autoscaling)
-│   │   ├── app_role.postgres_role.yml            # Dedicated app role
-│   │   └── app_database.postgres_database.yml    # App database owned by that role
+│   ├── lakebase/                                 # The data plane — one subfolder per Lakebase instance,
+│   │   ├── LAKEBASE_RESOURCES.md                #   one resource per file, named <key>.<postgres_type>.yml
+│   │   └── my_lakebase/                          # The instance (placeholder — rename to yours, e.g. ros_calc)
+│   │       ├── lakebase_project.postgres_project.yml   # The project — top-level container (+ optional UC blocks)
+│   │       ├── production_branch.postgres_branch.yml   # Protected `production` branch
+│   │       ├── primary_endpoint.postgres_endpoint.yml   # `primary` read-write endpoint (autoscaling)
+│   │       ├── app_role.postgres_role.yml            # Dedicated app role
+│   │       └── app_database.postgres_database.yml    # App database owned by that role
 │   └── app/
 │       ├── APP_RESOURCES.md                     # One line per file
 │       └── webapp.app.yml                        # Databricks App wired to the Lakebase database
@@ -76,9 +79,9 @@ app_bundle/
 ### Why this structure
 
 * **File names follow the bundle's own convention** — `<resource-key>.<resource-type>.yml` — with keys that restate the object and never repeat the suffix: `production_branch.postgres_branch.yml`, `webapp.app.yml`. Each `resources/` subfolder has a README listing what every file declares, so the structure reads without opening any file.
-* **`databricks.yml` is effectively frozen** — bundle name and include globs only. Set values in `variables/`, per-target settings in `targets/`, and resources in `resources/`.
+* **`databricks.yml` is effectively frozen** — bundle name and include globs only. Set values in `variables.yml`, permissions in `permissions.yml`, per-target settings in `targets/`, and resources in `resources/`.
 * **One resource per file** keeps `bundle validate` output clean: no linter recommendations, and each file stays short enough to read at a glance.
-* **Folders split by concern** — `resources/lakebase/` is the data plane (project, branch, endpoint, role, database), `resources/app/` is the app, `src/app/` is your code, and `src/migration/` is the data-migration runbook (never shipped to the app).
+* **Folders split by concern** — `resources/lakebase/` is the data plane with one subfolder per Lakebase instance (`my_lakebase/` here; a second instance adds a sibling, no collisions), `resources/app/` is the app, `src/app/` is your code, and `src/migration/` is the data-migration runbook (never shipped to the app).
 * **Dev app names are namespaced per developer** because app names are workspace-global and, unlike jobs, are not auto-prefixed in development mode. Prod uses a stable name.
 * The pristine template passes `bundle validate --strict` for both `dev` and `prod` as-is.
 
@@ -87,7 +90,7 @@ app_bundle/
 Apps run as their owner, so a fixed prod identity comes from who deploys, not from `run_as`:
 
 * Deploy prod from CI/CD authenticated as your service principal — it then owns (and runs) everything prod touches.
-* If you later add jobs or pipelines (which do support `run_as`), uncomment the `run_as.service_principal_name` block in `targets/prod.target.yml`.
+* If you later add jobs or pipelines (which do support `run_as`), uncomment the `run_as.service_principal_name` block in `targets/prod.yml`.
 * Dev targets keep deploying as whoever runs them.
 
 ### Adding your app
